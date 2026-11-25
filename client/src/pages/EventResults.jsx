@@ -1,12 +1,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import toast from "react-hot-toast";
+import toast from "react-hot-toast";
+
 import { FaCalendarDays, FaLocationDot, FaScroll, FaTag, FaTrophy, FaUsers } from "react-icons/fa6";
 
 
-const API_URL = "http://localhost:8000/api/v1";
-const SERVER_URL = "http://localhost:8000";
+const API_URL = "htthttps://event-management-system-backend-hxr2.onrender.comi/v1";
+const SERVER_URL = "https://event-management-system-backend-hxr2.onrender.com";
 
 const EventResults = () => {
   const { eventId } = useParams();

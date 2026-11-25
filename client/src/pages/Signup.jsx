@@ -287,7 +287,7 @@ const Signup = () => {
       // =====================================================
 
       const response = await fetch(
-        "http://localhost:8000/api/v1/auth/signup",
+        "https://event-management-system-backend-hxr2.onrender.com/api/v1/auth/signup",
         {
           method: "POST",
 

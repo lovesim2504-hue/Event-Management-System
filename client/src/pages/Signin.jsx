@@ -187,7 +187,7 @@ const Signin = () => {
       // =========================================
 
       const response = await fetch(
-        "http://localhost:8000/api/v1/auth/signin",
+        "https://event-management-system-backend-hxr2.onrender.com/api/v1/auth/signin",
         {
           method: "POST",
           headers: {
@@ -283,7 +283,7 @@ const Signin = () => {
       }
 
       const response = await fetch(
-        "http://localhost:8000/api/v1/auth/google-login",
+        "https://event-management-system-backend-hxr2.onrender.com/api/v1/auth/google-login",
         {
           method: "POST",
           headers: {

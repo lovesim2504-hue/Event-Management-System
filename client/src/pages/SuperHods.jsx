@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import toast from "react-hot-toast";
+import toast from "react-hot-toast";
+
 import { FaBuildingColumns, FaUser, FaUsers } from "react-icons/fa6";
 
-const API_URL =
-  "http://localhost:8000/api/v1/superadmin";
+conhttps://event-management-system-backend-hxr2.onrender.com
+  "https://event-management-system-backend-hxr2.onrender.com/api/v1/superadmin";
 
 const SuperHods = () => {
   const navigate = useNavigate();

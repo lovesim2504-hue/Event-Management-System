@@ -6,10 +6,11 @@ import {
   useRef,
   useState,
 } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+
 import { FaCalendarDays, FaChalkboardUser, FaCheck, FaGraduationCap, FaSignature, FaXmark } from "react-icons/fa6";
 
-const API_URL = "http://localhost:8000/api/v1/hod";
+const API_URL = "https://event-management-system-backend-hxr2.onrender.com/api/v1/hod";
 
 const HodDashboard = () => {
   const navigate = useNavigate();

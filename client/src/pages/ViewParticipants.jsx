@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+
 import { FaBuildingColumns, FaCalendarDays, FaClock, FaLocationDot, FaUsers } from "react-icons/fa6";
 
-const EVENT_API =
-  "http://localhost:8000/api/v1/events";
+conhttps://event-management-system-backend-hxr2.onrender.com
+  "https://event-management-system-backend-hxr2.onrender.com/api/v1/events";
 
-const REGISTRATION_API =
-  "http://localhost:8000/api/v1/registrations";
+conhttps://event-management-system-backend-hxr2.onrender.com
+  "https://event-management-system-backend-hxr2.onrender.com/api/v1/registrations";
 
 // =====================================================
 // VIEW PARTICIPANTS

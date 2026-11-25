@@ -1,11 +1,12 @@
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+
 import { FaBell, FaCheck, FaPlus, FaUser, FaUsers } from "react-icons/fa6";
 
-const API_URL = "http://localhost:8000/api/v1/events";
-const NOTIFICATION_API =
-  "http://localhost:8000/api/v1/notifications";
+const API_URL = "https://event-management-system-backend-hxr2.onrender.com/api/v1/events";
+
+  "https://event-management-system-backend-hxr2.onrender.com/api/v1/notifications";
 
 const Navbar = () => {
   const [user, setUser] = useState(null);

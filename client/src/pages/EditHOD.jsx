@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import toast from "react-hot-toast";
+import toast from "react-hot-toast";
+
 import { FaPen } from "react-icons/fa6";
 
-const API_URL =
-  "http://localhost:8000/api/v1/superadmin";
+
+ const API_URL =  "https://event-management-system-backend-hxr2.onrender.com/api/v1/superadmin";
 
 const EditHOD = () => {
   const navigate = useNavigate();

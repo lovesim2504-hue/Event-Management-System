@@ -2,11 +2,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Html5Qrcode } from "html5-qrcode";
-import toast from "react-hot-toast";
+import toast from "react-hot-toast";
+
 import { FaCalendarDays, FaCamera, FaCheck, FaUsers } from "react-icons/fa6";
 
-
-const API_URL = "http://localhost:8000/api/v1/attendance";
+const API_URL = "https://event-management-system-backend-hxr2.onrender.com/api/v1/attendance";
 
 const getToken = () =>
   localStorage.getItem("token") ||

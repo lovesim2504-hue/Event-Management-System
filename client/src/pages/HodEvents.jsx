@@ -1,11 +1,12 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import toast from "react-hot-toast";
+import toast from "react-hot-toast";
+
 import { FaBuilding, FaCalendarDays, FaCheck, FaClock, FaEnvelope, FaLocationDot, FaTag, FaThumbtack, FaUser, FaUsers } from "react-icons/fa6";
 
-const API_URL = "http://localhost:8000/api/v1/hod";
-const SERVER_URL = "http://localhost:8000";
+const API_URL = "htthttps://event-management-system-backend-hxr2.onrender.comi/v1/hod";
+const SERVER_URL = "https://event-management-system-backend-hxr2.onrender.com";
 
 const HodEvents = () => {
   const navigate = useNavigate();

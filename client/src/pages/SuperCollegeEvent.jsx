@@ -1,14 +1,15 @@
 
 import toast from "react-hot-toast";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+
 import { FaCheck } from "react-icons/fa6";
 
-const SUPERADMIN_API =
-  "http://localhost:8000/api/v1/superadmin";
+conhttps://event-management-system-backend-hxr2.onrender.com
+  "https://event-management-system-backend-hxr2.onrender.com/api/v1/superadmin";
 
-const EVENT_API =
-  "http://localhost:8000/api/v1/events/create";
+conhttps://event-management-system-backend-hxr2.onrender.com
+  "https://event-management-system-backend-hxr2.onrender.com/api/v1/events/create";
 
 const SuperCollegeEvent = () => {
   const navigate = useNavigate();
