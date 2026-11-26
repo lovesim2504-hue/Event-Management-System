@@ -14,7 +14,7 @@ import {
 // =====================================================
 
 const API_URL = `${
-  import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1"
+  import.meta.env.VITE_API_URL || "https://event-management-system-backend-hxr2.onrender.com/api/v1"
 }/superadmin`;
 
 // =====================================================

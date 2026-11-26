@@ -2,9 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { FaBuildingColumns, FaCalendarDays, FaChevronLeft, FaChevronRight, FaGraduationCap, FaHeart, FaLocationDot, FaRegHeart, FaTriangleExclamation, FaUsers, FaWandMagicSparkles } from "react-icons/fa6";
-const API_URL = `${
-  import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1"
-}/events`;
+
+const API_URL = "https://event-management-system-backend-hxr2.onrender.com/api/v1/events";
 
 const slides = [
   {

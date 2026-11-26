@@ -9,8 +9,8 @@ import { FaEnvelope, FaUser } from "react-icons/fa6";
 // API
 // =========================================================
 
-conhttp://localhost:8000
-  "http://localhost:8000/api/v1/superadmin";
+conhttps://event-management-system-backend-hxr2.onrender.com
+  "https://event-management-system-backend-hxr2.onrender.com/api/v1/superadmin";
 
 // =========================================================
 // EMAILJS
