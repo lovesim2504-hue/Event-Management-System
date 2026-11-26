@@ -5,11 +5,12 @@ import { useNavigate } from "react-router-dom";
 
 import { FaCheck } from "react-icons/fa6";
 
-conhttps://event-management-system-backend-hxr2.onrender.com
-  "https://event-management-system-backend-hxr2.onrender.com/api/v1/superadmin";
+// API base URL: local development or deployed backend
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1";
 
-conhttps://event-management-system-backend-hxr2.onrender.com
-  "https://event-management-system-backend-hxr2.onrender.com/api/v1/events/create";
+const SUPERADMIN_API = `${API_BASE_URL}/superadmin`;
+const EVENT_API = `${API_BASE_URL}/events/create`;
 
 const SuperCollegeEvent = () => {
   const navigate = useNavigate();

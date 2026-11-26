@@ -1,11 +1,25 @@
+
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
-import { FaBuildingColumns, FaUser, FaUsers } from "react-icons/fa6";
+import {
+  FaBuildingColumns,
+  FaUser,
+  FaUsers,
+} from "react-icons/fa6";
 
-conhttps://event-management-system-backend-hxr2.onrender.com
-  "https://event-management-system-backend-hxr2.onrender.com/api/v1/superadmin";
+// =====================================================
+// API CONFIGURATION
+// =====================================================
+
+const API_URL = `${
+  import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1"
+}/superadmin`;
+
+// =====================================================
+// SUPER ADMIN HOD MANAGEMENT
+// =====================================================
 
 const SuperHods = () => {
   const navigate = useNavigate();
@@ -13,14 +27,6 @@ const SuperHods = () => {
   const [hods, setHods] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState(null);
-
-  // =====================================================
-  // CHECK USER LOGIN
-  // =====================================================
-
-  const isUserLoggedIn = () => {
-    return !!localStorage.getItem("user");
-  };
 
   // =====================================================
   // GET TOKEN
@@ -50,29 +56,23 @@ const SuperHods = () => {
         return;
       }
 
-      const response = await fetch(
-        `${API_URL}/hods`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await fetch(`${API_URL}/hods`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       const data = await response.json();
 
       if (!response.ok) {
-        toast.error(
-          data.message || "Failed to fetch HODs"
-        );
+        toast.error(data.message || "Failed to fetch HODs");
         return;
       }
 
       setHods(data.hods || []);
     } catch (error) {
       console.error("Fetch HODs Error:", error);
-
       toast.error("Unable to connect to server");
     } finally {
       setLoading(false);
@@ -131,22 +131,17 @@ const SuperHods = () => {
         return;
       }
 
-      const response = await fetch(
-        `${API_URL}/hod/${hod._id}`,
-        {
-          method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await fetch(`${API_URL}/hod/${hod._id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       const data = await response.json();
 
       if (!response.ok) {
-        toast.error(
-          data.message || "Failed to delete HOD"
-        );
+        toast.error(data.message || "Failed to delete HOD");
         return;
       }
 
@@ -154,13 +149,10 @@ const SuperHods = () => {
 
       // Remove deleted HOD immediately from UI
       setHods((prevHods) =>
-        prevHods.filter(
-          (item) => item._id !== hod._id
-        )
+        prevHods.filter((item) => item._id !== hod._id)
       );
     } catch (error) {
       console.error("Delete HOD Error:", error);
-
       toast.error("Unable to connect to server");
     } finally {
       setDeletingId(null);
@@ -174,12 +166,9 @@ const SuperHods = () => {
   return (
     <div className="super-hods-page">
 
-      {/* =================================================
-          HEADER
-      ================================================= */}
+      {/* HEADER */}
 
       <div className="super-hods-header">
-
         <div>
           <p className="super-hods-label">
             EVENTHUB • KMV
@@ -201,57 +190,41 @@ const SuperHods = () => {
           <span>+</span>
           Add HOD
         </button>
-
       </div>
 
-      {/* =================================================
-          STATS
-      ================================================= */}
+      {/* STATS */}
 
       <div className="hod-stats">
 
         <div className="hod-stat-card">
-
           <div className="hod-stat-icon">
             <FaUsers />
           </div>
 
           <div>
             <span>Total HODs</span>
-
-            <strong>
-              {hods.length}
-            </strong>
+            <strong>{hods.length}</strong>
           </div>
-
         </div>
 
         <div className="hod-stat-card">
-
           <div className="hod-stat-icon">
             <FaBuildingColumns />
           </div>
 
           <div>
             <span>Institution</span>
-
-            <strong>
-              KMV
-            </strong>
+            <strong>KMV</strong>
           </div>
-
         </div>
 
       </div>
 
-      {/* =================================================
-          HOD LIST
-      ================================================= */}
+      {/* HOD LIST */}
 
       <div className="hod-list-card">
 
         <div className="hod-list-header">
-
           <div>
             <h2>All HODs</h2>
 
@@ -265,28 +238,19 @@ const SuperHods = () => {
             {hods.length} HOD
             {hods.length !== 1 ? "s" : ""}
           </span>
-
         </div>
 
-        {/* =================================================
-            LOADING
-        ================================================= */}
+        {/* LOADING */}
 
         {loading && (
           <div className="hod-empty-state">
-
             <div className="hod-loader"></div>
 
-            <p>
-              Loading HODs...
-            </p>
-
+            <p>Loading HODs...</p>
           </div>
         )}
 
-        {/* =================================================
-            EMPTY
-        ================================================= */}
+        {/* EMPTY STATE */}
 
         {!loading && hods.length === 0 && (
           <div className="hod-empty-state">
@@ -295,9 +259,7 @@ const SuperHods = () => {
               <FaUser />
             </div>
 
-            <h3>
-              No HODs yet
-            </h3>
+            <h3>No HODs yet</h3>
 
             <p>
               Create the first HOD for
@@ -314,9 +276,7 @@ const SuperHods = () => {
           </div>
         )}
 
-        {/* =================================================
-            HOD TABLE
-        ================================================= */}
+        {/* HOD TABLE */}
 
         {!loading && hods.length > 0 && (
           <div className="hod-table-wrapper">
@@ -335,13 +295,10 @@ const SuperHods = () => {
               </thead>
 
               <tbody>
-
                 {hods.map((hod) => (
                   <tr key={hod._id}>
 
-                    {/* =================================================
-                        HOD
-                    ================================================= */}
+                    {/* HOD */}
 
                     <td>
                       <div className="hod-person">
@@ -353,21 +310,14 @@ const SuperHods = () => {
                         </div>
 
                         <div>
-                          <strong>
-                            {hod.name}
-                          </strong>
-
-                          <small>
-                            HOD
-                          </small>
+                          <strong>{hod.name}</strong>
+                          <small>HOD</small>
                         </div>
 
                       </div>
                     </td>
 
-                    {/* =================================================
-                        HOD ID
-                    ================================================= */}
+                    {/* HOD ID */}
 
                     <td>
                       <span className="hod-id-badge">
@@ -375,9 +325,7 @@ const SuperHods = () => {
                       </span>
                     </td>
 
-                    {/* =================================================
-                        EMAIL
-                    ================================================= */}
+                    {/* EMAIL */}
 
                     <td>
                       <span className="hod-email">
@@ -385,29 +333,21 @@ const SuperHods = () => {
                       </span>
                     </td>
 
-                    {/* =================================================
-                        DEPARTMENT
-                    ================================================= */}
+                    {/* DEPARTMENT */}
 
                     <td>
                       <span className="department-badge">
-                        {hod.department ||
-                          "Not Assigned"}
+                        {hod.department || "Not Assigned"}
                       </span>
                     </td>
 
-                    {/* =================================================
-                        INSTITUTION
-                    ================================================= */}
+                    {/* INSTITUTION */}
 
                     <td>
-                      {hod.institutionCode ||
-                        "KMV"}
+                      {hod.institutionCode || "KMV"}
                     </td>
 
-                    {/* =================================================
-                        ACTIONS
-                    ================================================= */}
+                    {/* ACTIONS */}
 
                     <td>
                       <div className="hod-actions">
@@ -415,9 +355,7 @@ const SuperHods = () => {
                         <button
                           type="button"
                           className="edit-hod-btn"
-                          onClick={() =>
-                            handleEditHOD(hod)
-                          }
+                          onClick={() => handleEditHOD(hod)}
                         >
                           Edit
                         </button>
@@ -425,16 +363,10 @@ const SuperHods = () => {
                         <button
                           type="button"
                           className="delete-hod-btn"
-                          onClick={() =>
-                            handleDeleteHOD(hod)
-                          }
-                          disabled={
-                            deletingId ===
-                            hod._id
-                          }
+                          onClick={() => handleDeleteHOD(hod)}
+                          disabled={deletingId === hod._id}
                         >
-                          {deletingId ===
-                          hod._id
+                          {deletingId === hod._id
                             ? "Deleting..."
                             : "Delete"}
                         </button>
@@ -444,7 +376,6 @@ const SuperHods = () => {
 
                   </tr>
                 ))}
-
               </tbody>
 
             </table>
@@ -453,7 +384,6 @@ const SuperHods = () => {
         )}
 
       </div>
-
     </div>
   );
 };

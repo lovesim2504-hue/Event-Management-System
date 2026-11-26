@@ -4,7 +4,7 @@ import toast from "react-hot-toast";
 
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 
-const AUTH_API = "https://event-management-system-backend-hxr2.onrender.com/api/v1/auth";
+const AUTH_API = "http://localhost:8000/api/v1/auth";
 
 const ResetPassword = () => {
   const { token } = useParams();

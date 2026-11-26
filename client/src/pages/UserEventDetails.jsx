@@ -29,9 +29,9 @@ import {
 // API URLS
 // =====================================================
 
-const API_URL = "https://event-management-system-backend-hxr2.onrender.com/api/v1/events";
-const REGISTRATION_API = "https://event-management-system-backend-hxr2.onrender.com/api/v1/registrations";
-const FEEDBACK_API = "https://event-management-system-backend-hxr2.onrender.com/api/v1/feedback";
+const API_URL = "http://localhost:8000/api/v1/events";
+const REGISTRATION_API = "http://localhost:8000/api/v1/registrations";
+const FEEDBACK_API = "http://localhost:8000/api/v1/feedback";
 
 // =====================================================
 // EMAILJS CONFIGURATION

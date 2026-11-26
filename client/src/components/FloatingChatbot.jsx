@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 
 import { FaBuildingColumns, FaCalendarDays, FaClock, FaGraduationCap, FaLocationDot, FaPaperPlane, FaWandMagicSparkles } from "react-icons/fa6";
 
-const API_URL = "https://event-management-system-backend-hxr2.onrender.com/api/v1/chatbot";
+const API_URL = "http://localhost:8000/api/v1/chatbot";
 
 // SUGGESTED QUESTIONS
 

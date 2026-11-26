@@ -16,11 +16,11 @@ import {
 // API
 // =====================================================
 
-const REGISTRATION_API = "https://event-management-system-backend-hxr2.onrender.com/api/v1/registrations";
-const EVENTS_API = "https://event-management-system-backend-hxr2.onrender.com/api/v1/events";
-const AUTH_API = "https://event-management-system-backend-hxr2.onrender.com/api/v1/auth";
-const CERTIFICATE_API = "https://event-management-system-backend-hxr2.onrender.com/api/v1/certificates";
-const SERVER_URL = "https://event-management-system-backend-hxr2.onrender.com";
+const REGISTRATION_API = "http://localhost:8000/api/v1/registrations";
+const EVENTS_API = "http://localhost:8000/api/v1/events";
+const AUTH_API = "http://localhost:8000/api/v1/auth";
+const CERTIFICATE_API = "http://localhost:8000/api/v1/certificates";
+const SERVER_URL = "http://localhost:8000";
 
 // =====================================================
 // PROFILE COMPONENT
