@@ -12,15 +12,23 @@ import {
   FaTicket,
 } from "react-icons/fa6";
 
-// =====================================================
 // API
-// =====================================================
+const API_BASE_URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:8000/api/v1"
+    : "https://event-management-system-backend-hxr2.onrender.com/api/v1";
 
-const REGISTRATION_API = "https://event-management-system-backend-hxr2.onrender.com/api/v1/registrations";
-const EVENTS_API = "https://event-management-system-backend-hxr2.onrender.com/api/v1/events";
-const AUTH_API = "https://event-management-system-backend-hxr2.onrender.com/api/v1/auth";
-const CERTIFICATE_API = "https://event-management-system-backend-hxr2.onrender.com/api/v1/certificates";
-const SERVER_URL = "https://event-management-system-backend-hxr2.onrender.com";
+const SERVER_URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:8000"
+    : "https://event-management-system-backend-hxr2.onrender.com";
+
+const REGISTRATION_API = `${API_BASE_URL}/registrations`;
+const EVENTS_API = `${API_BASE_URL}/events`;
+const AUTH_API = `${API_BASE_URL}/auth`;
+const CERTIFICATE_API = `${API_BASE_URL}/certificates`;
 
 // =====================================================
 // PROFILE COMPONENT

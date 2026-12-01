@@ -31,15 +31,18 @@ const __dirname = path.dirname(__filename);
 // SERVER CONFIGURATION
 const PORT = process.env.PORT || 8000;
 
-// TRUST PROXY (Render)
 app.set("trust proxy", 1);
 
 // CORS CONFIGURATION
-const allowedOrigins = (
-  process.env.FRONTEND_URL || "http://localhost:5173"
-)
-  .split(",")
-  .map((url) => url.trim().replace(/\/$/, ""));
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "https://event-management-system-five-wheat.vercel.app",
+  "https://event-management-system-eorxaxo3f-event-hub10.vercel.app",
+  ...(process.env.FRONTEND_URL || "").split(","),
+]
+  .map((url) => url.trim().replace(/\/$/, ""))
+  .filter(Boolean);
 
 app.use(
   cors({
@@ -48,6 +51,7 @@ app.use(
         return callback(null, true);
       }
 
+      console.error("CORS blocked origin:", origin);
       return callback(new Error("Not allowed by CORS"));
     },
     credentials: true,
@@ -65,15 +69,12 @@ app.use(
 );
 
 // STATIC UPLOADS
-// Existing local upload support.
-// For production, use persistent/cloud storage such as Cloudinary.
 app.use(
   "/uploads",
   express.static(path.join(__dirname, "uploads"))
 );
 
 // API ROUTES
-
 app.use("/api/v1/auth", authRoutes);
 
 app.use("/api/v1/superadmin", superAdminRoutes);
@@ -141,7 +142,6 @@ const startServer = async () => {
     });
   } catch (error) {
     console.error("STARTUP ERROR:", error.message);
-
     process.exit(1);
   }
 };

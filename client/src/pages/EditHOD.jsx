@@ -5,7 +5,13 @@ import toast from "react-hot-toast";
 import { FaPen } from "react-icons/fa6";
 
 
- const API_URL =  "https://event-management-system-backend-hxr2.onrender.com/api/v1/superadmin";
+const API_BASE_URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:8000/api/v1"
+    : "https://event-management-system-backend-hxr2.onrender.com/api/v1";
+
+const API_URL = `${API_BASE_URL}/superadmin`;
 
 const EditHOD = () => {
   const navigate = useNavigate();

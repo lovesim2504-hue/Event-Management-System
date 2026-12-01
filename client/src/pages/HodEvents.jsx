@@ -5,8 +5,19 @@ import toast from "react-hot-toast";
 
 import { FaBuilding, FaCalendarDays, FaCheck, FaClock, FaEnvelope, FaLocationDot, FaTag, FaThumbtack, FaUser, FaUsers } from "react-icons/fa6";
 
-const API_URL = "htthttps://event-management-system-backend-hxr2.onrender.comi/v1/hod";
-const SERVER_URL = "https://event-management-system-backend-hxr2.onrender.com";
+const API_BASE_URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:8000/api/v1"
+    : "https://event-management-system-backend-hxr2.onrender.com/api/v1";
+
+const API_URL = `${API_BASE_URL}/hod`;
+
+const SERVER_URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:8000"
+    : "https://event-management-system-backend-hxr2.onrender.com";
 
 const HodEvents = () => {
   const navigate = useNavigate();

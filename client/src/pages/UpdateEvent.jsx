@@ -5,15 +5,21 @@ import toast from "react-hot-toast";
 
 import { FaCircleCheck, FaCircleXmark } from "react-icons/fa6";
 
-const API_URL = "https://event-management-system-backend-hxr2.onrender.com/api/v1/events";
+// API CONFIGURATION
+
+const API_BASE_URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:8000/api/v1"
+    : "https://event-management-system-backend-hxr2.onrender.com/api/v1";
+
+const API_URL = `${API_BASE_URL}/events`;
 
 const UpdateEvent = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  // =====================================
   // FORM DATA
-  // =====================================
 
   const [formData, setFormData] = useState({
     title: "",

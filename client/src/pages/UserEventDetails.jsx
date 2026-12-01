@@ -25,13 +25,16 @@ import {
   FaRegStar,
 } from "react-icons/fa6";
 
-// =====================================================
 // API URLS
-// =====================================================
+const API_BASE_URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:8000/api/v1"
+    : "https://event-management-system-backend-hxr2.onrender.com/api/v1";
 
-const API_URL = "https://event-management-system-backend-hxr2.onrender.com/api/v1/events";
-const REGISTRATION_API = "https://event-management-system-backend-hxr2.onrender.com/api/v1/registrations";
-const FEEDBACK_API = "https://event-management-system-backend-hxr2.onrender.com/api/v1/feedback";
+const API_URL = `${API_BASE_URL}/events`;
+const REGISTRATION_API = `${API_BASE_URL}/registrations`;
+const FEEDBACK_API = `${API_BASE_URL}/feedback`;;
 
 // =====================================================
 // EMAILJS CONFIGURATION

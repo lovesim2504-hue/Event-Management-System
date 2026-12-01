@@ -3,11 +3,18 @@ import { useNavigate } from "react-router-dom";
 
 import { FaBuildingColumns, FaCalendarDays, FaClock, FaLocationDot, FaUsers } from "react-icons/fa6";
 
-conhttps://event-management-system-backend-hxr2.onrender.com
-  "https://event-management-system-backend-hxr2.onrender.com/api/v1/events";
+// =====================================================
+// API URLS
+// =====================================================
 
-conhttps://event-management-system-backend-hxr2.onrender.com
-  "https://event-management-system-backend-hxr2.onrender.com/api/v1/registrations";
+const API_BASE_URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:8000/api/v1"
+    : "https://event-management-system-backend-hxr2.onrender.com/api/v1";
+
+const EVENT_API = `${API_BASE_URL}/events`;
+const REGISTRATION_API = `${API_BASE_URL}/registrations`;
 
 // =====================================================
 // VIEW PARTICIPANTS

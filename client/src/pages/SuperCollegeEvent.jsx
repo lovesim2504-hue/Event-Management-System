@@ -7,7 +7,10 @@ import { FaCheck } from "react-icons/fa6";
 
 // API base URL: local development or deployed backend
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "https://event-management-system-backend-hxr2.onrender.com/api/v1";
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:8000/api/v1"
+    : "https://event-management-system-backend-hxr2.onrender.com/api/v1";
 
 const SUPERADMIN_API = `${API_BASE_URL}/superadmin`;
 const EVENT_API = `${API_BASE_URL}/events/create`;

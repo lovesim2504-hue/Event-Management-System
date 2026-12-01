@@ -4,9 +4,14 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { FaBell, FaCheck, FaPlus, FaUser, FaUsers } from "react-icons/fa6";
 
-const API_URL = "https://event-management-system-backend-hxr2.onrender.com/api/v1/events";
+const API_BASE_URL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+    ? "http://localhost:8000/api/v1"
+    : "https://event-management-system-backend-hxr2.onrender.com/api/v1";
 
-  "https://event-management-system-backend-hxr2.onrender.com/api/v1/notifications";
+const API_URL = `${API_BASE_URL}/events`;
+const NOTIFICATION_API = `${API_BASE_URL}/notifications`;
 
 const Navbar = () => {
   const [user, setUser] = useState(null);
